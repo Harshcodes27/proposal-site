@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Video jaisa Sunset Gradient Background */
+            background: linear-gradient(135deg, #f15f79, #b24592, #f15f79);
+            background-size: 200% 200%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .title {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-weight: 600;
+        }
+
+        /* Love blink animation for titles, buttons and hearts */
+        .love-blink {
+            animation: loveBlink 1.6s infinite;
+            color: white; /* keep font color white */
+        }
+
+        @keyframes loveBlink {
+            0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+            25% { text-shadow: 0 0 10px rgba(255,122,162,0.6); }
+            50% { text-shadow: 0 0 18px rgba(255,71,87,0.7); }
+            75% { text-shadow: 0 0 10px rgba(255,122,162,0.6); }
+            100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        }
+
+        /* Background love blink animation */
+        .bg-love-blink {
+            animation: bgLove 3s infinite ease-in-out;
+            background-size: 200% 200%;
+        }
+
+        @keyframes bgLove {
+            0% { background: linear-gradient(135deg, #f15f79, #b24592, #f15f79); }
+            25% { background: linear-gradient(135deg, #ffb3c6, #ff7aa2, #ff4757); }
+            50% { background: linear-gradient(135deg, #ff4757, #ff7aa2, #f15f79); }
+            75% { background: linear-gradient(135deg, #ffd1e0, #ffb3c6, #ff7aa2); }
+            100% { background: linear-gradient(135deg, #f15f79, #b24592, #f15f79); }
+        }
+
+        .heart {
+            display: inline-block;
+            margin-left: 8px;
+            transform-origin: center;
+            animation: heartBeat 1.2s infinite;
+            filter: drop-shadow(0 6px 12px rgba(255,71,87,0.25));
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); opacity: 0.9; }
+            40% { transform: scale(1.25); opacity: 1; }
+            60% { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        .page-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 45px 35px 35px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+            max-width: 520px;
+            width: min(92vw, 520px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .page-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.28);
+        }
+
+        .love-note {
+            margin: 0 auto 18px;
+            max-width: 420px;
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .love-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.96);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+
+        #sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,71,87,0.8) 55%, rgba(255,122,162,0) 100%);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.4);
+            animation: sparkle 0.8s forwards ease-out;
+            filter: drop-shadow(0 0 16px rgba(255, 115, 151, 0.6));
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            50% { opacity: 1; transform: translateY(-26px) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+        }
+
+        .success-extra {
+            margin-top: 12px;
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.92);
+        }
+
+        /* Animated rainbow background used after YES */
+        .rainbow-bg {
+            background: linear-gradient(90deg, #ff3b3b, #ff8a00, #ffd300, #00c853, #2196f3, #3d5afe, #d500f9);
+            background-size: 400% 400%;
+            animation: rainbowShift 6s linear infinite;
+            color: #111;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cat box shown after YES */
+        #catBox {
+            width: 240px;
+            height: 240px;
+            margin: 16px auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.92);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.18);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Real cat image */
+        .cat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Heart overlay that sits above the cat's head */
+        .heart-overlay {
+            position: absolute;
+            left: 50%;
+            top: 18%;
+            transform: translate(-50%,-50%);
+            font-size: 38px;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
+            pointer-events: none;
+            animation: popHeart 700ms ease-out;
+        }
+
+        @keyframes popHeart {
+            0% { transform: translate(-50%,-70%) scale(0.2); opacity: 0; }
+            60% { transform: translate(-50%,-50%) scale(1.12); opacity: 1; }
+            100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+        }
+
+        .heart-float {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart-float span {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: floatHeart 6s infinite ease-in;
+        }
+
+        @keyframes floatHeart {
+            0% { opacity: 0; transform: translateY(0) scale(0.7); }
+            10% { opacity: 1; }
+            40% { opacity: 0.9; transform: translateY(-120px) scale(1); }
+            100% { opacity: 0; transform: translateY(-280px) scale(1.15); }
+        }
+
+        /* Yes button color pulse */
+        #yesBtn.love-blink {
+            animation: btnBlink 1.6s infinite;
+        }
+
+        @keyframes btnBlink {
+            0% { background-color: #ff4757; color: white; }
+            50% { background-color: #ff7aa2; color: white; transform: translateY(-2px); }
+            100% { background-color: #ff4757; color: white; }
+        }
+
+        .subtitle {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .from-text {
+            font-size: 1rem;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+            width: 100%;
+        }
+
+        .btn {
+            font-size: 1.1rem;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #ff4757;
+            color: white;
+            box-shadow: 0 10px 25px rgba(255,71,87,0.35);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 14px 36px rgba(255,71,87,0.45);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.98);
+        }
+
+        #noBtn {
+            background-color: #f1f2f6;
+            color: #ff4757;
+            z-index: 11;
+        }
+
+        /* Funny messages jo niche aayenge */
+        #message {
+            margin-top: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 25px;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            height: 20px;
+        }
+
+        /* Final Page jahan cat aayegi */
+        #success-page {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .success-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-love-blink">
+    <div class="heart-float" aria-hidden="true">
+        <span style="left: 8%; animation-delay: 0s;">💖</span>
+        <span style="left: 22%; animation-delay: 1s; font-size: 1.4rem;">💕</span>
+        <span style="left: 38%; animation-delay: 2s;">💘</span>
+        <span style="left: 52%; animation-delay: 0.6s; font-size: 1.3rem;">💗</span>
+        <span style="left: 68%; animation-delay: 1.4s;">💓</span>
+        <span style="left: 84%; animation-delay: 0.2s; font-size: 1.5rem;">💞</span>
+    </div>
+    <div id="sparkles" aria-hidden="true"></div>
+
+    <!-- Main Screen -->
+    <div id="mainContent" class="page-card">
+        <h1 class="title love-blink">Will you forever be mine?</h1>
+        <p class="love-note">तुम मेरी ज़िंदगी की वो खूबसूरत कहानी हो,<br>जिसे मैं हर दिन पढ़ना चाहता हूँ,<br>और हर जन्म में फिर से जीना चाहता हूँ। ❤️✨</p>
+        <div class="subtitle love-blink">DEVI JI <span class="heart">💖</span></div>
+        <div class="from-text">From: Harsh 🫶</div>
+        <div class="love-badge">A question wrapped in a little sparkle — just for you.</div>
+        <div class="buttons">
+            <button class="btn love-blink" id="yesBtn">Yes 💖</button>
+            <button class="btn" id="noBtn">No 💔</button>
+        </div>
+        
+        <div id="message"></div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-page" class="page-card">
+        <h1 class="success-title love-blink">Yay! I knew you'd say YES! ❤️ <span class="heart">💖</span></h1>
+        <p class="success-subtitle love-blink">You're the most amazing person I know. I love you endlessly.<br>~Harsh</p>
+        <p class="success-extra">Your yes will make this little page shine even brighter.</p>
+        <div id="catBox" aria-hidden="true"></div>
+        <video id="catVideo" playsinline autoplay loop muted>
+            <source src="https://media.tenor.com/efEwB6hM-pEAAAAi/cat-kiss.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('mainContent');
+        const successPage = document.getElementById('success-page');
+        const message = document.getElementById('message');
+        const sparkles = document.getElementById('sparkles');
+        const catBox = document.getElementById('catBox');
+
+        // Video wale exact messages ka ek Array
+        const funnyMessages = [
+            "Error 404: No button not found 🚩",
+            "YUP! In this economy?! 😂",
+            "No you don't. I'm very patient 😌",
+            "That's so funny haha. Now say yes. 🙃"
+        ];
+
+        let messageIndex = 0;
+
+        // Mouse hover logic
+        function moveNoBtn() {
+            noBtn.style.position = 'fixed';
+            noBtn.style.zIndex = '11';
+            noBtn.style.transition = 'left 0.18s ease, top 0.18s ease';
+
+            const minMargin = 10;
+            const maxX = Math.max(minMargin, window.innerWidth - noBtn.offsetWidth - minMargin);
+            const maxY = Math.max(minMargin, window.innerHeight - noBtn.offsetHeight - minMargin);
+            const randomX = Math.floor(Math.random() * (maxX - minMargin + 1)) + minMargin;
+            const randomY = Math.floor(Math.random() * (maxY - minMargin + 1)) + minMargin;
+
+            noBtn.style.left = `${Math.min(Math.max(randomX, minMargin), maxX)}px`;
+            noBtn.style.top = `${Math.min(Math.max(randomY, minMargin), maxY)}px`;
+
+            message.textContent = funnyMessages[messageIndex % funnyMessages.length];
+            message.style.opacity = 1;
+            messageIndex++;
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoBtn);
+        noBtn.addEventListener('mousemove', (event) => {
+            const rect = noBtn.getBoundingClientRect();
+            const buffer = 20;
+            const xDiff = event.clientX - (rect.left + rect.width / 2);
+            const yDiff = event.clientY - (rect.top + rect.height / 2);
+            if (Math.abs(xDiff) < buffer && Math.abs(yDiff) < buffer) {
+                moveNoBtn();
+            }
+        });
+
+        // Yes button click logic
+        function createSparkles(x, y) {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('span');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = `${x + (Math.random() - 0.5) * 100}px`;
+                sparkle.style.top = `${y + (Math.random() - 0.5) * 40}px`;
+                sparkle.style.animationDuration = `${0.7 + Math.random() * 0.4}s`;
+                sparkles.appendChild(sparkle);
+                sparkle.addEventListener('animationend', () => sparkle.remove());
+            }
+        }
+
+        yesBtn.addEventListener('click', (event) => {
+            createSparkles(event.clientX, event.clientY);
+                        // switch views
+                        mainContent.style.display = 'none';
+                        successPage.style.display = 'block';
+
+                        // change overall background to an animated rainbow
+                        document.body.classList.remove('bg-love-blink');
+                        document.body.classList.add('rainbow-bg');
+                        document.body.style.color = '#111';
+
+                        // insert a real cat image with a heart overlay into the center box
+                        if (catBox) {
+                            catBox.innerHTML = '';
+                            const img = document.createElement('img');
+                            img.alt = 'cute cat';
+                            img.className = 'cat-img';
+
+                            // Try multiple image sources in order until one loads
+                            const urls = [
+                                'file:///C:/Users/kumar/Downloads/1000156367.jpg',
+                                'images/1000156367.jpg',
+                                'https://placekitten.com/600/600',
+                                'https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.jpg',
+                                'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=800&q=80'
+                            ];
+                            let idx = 0;
+
+                            function appendHeart() {
+                                const heart = document.createElement('div');
+                                heart.className = 'heart-overlay';
+                                heart.textContent = '💖';
+                                catBox.appendChild(heart);
+                            }
+
+                            function tryNext() {
+                                if (idx >= urls.length) {
+                                    // All attempts failed — show image element with alt text
+                                    catBox.appendChild(img);
+                                    appendHeart();
+                                    return;
+                                }
+                                img.src = urls[idx];
+                                img.onload = () => {
+                                    catBox.appendChild(img);
+                                    appendHeart();
+                                };
+                                img.onerror = () => {
+                                    idx++;
+                                    tryNext();
+                                };
+                            }
+
+                            tryNext();
+                        }
+            const catVideo = document.getElementById('catVideo');
+            if (catVideo && typeof catVideo.play === 'function') {
+                // Ensure it starts playing (some browsers require a user gesture)
+                catVideo.play().catch(() => {/* autoplay may be blocked */});
+            }
+        });
+    </script>
+</body>
+</html>
